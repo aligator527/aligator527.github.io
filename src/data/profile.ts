@@ -13,7 +13,18 @@ export const profile = {
    */
   descriptor: 'Tech Lead / Full-Stack Engineer',
   timeZone: 'JST (UTC+9)',
-  revision: '2026-10',
+  /*
+   * The same place as `timeZone`, as an IANA identifier: the label above is what a reader sees, and
+   * this is the calendar an open-ended period is measured against. They sit together so the two
+   * cannot drift apart. `currentMonth()` in `src/utils/dates.ts` says why the zone matters.
+   */
+  timeZoneId: 'Asia/Tokyo',
+  /*
+   * When this document was last revised — a content claim, and nothing else. It is not the clock:
+   * durations and the chronology graph read `currentMonth(profile.timeZoneId)`, because a revision
+   * marker stops moving the moment the content settles. Bump it when the published content changes.
+   */
+  revision: '2026-12',
   email: 'ivan.d@wanya.group',
   github: { label: 'github.com/aligator527', href: 'https://github.com/aligator527' },
   linkedin: { label: 'linkedin.com/in/aligator527', href: 'https://linkedin.com/in/aligator527' },

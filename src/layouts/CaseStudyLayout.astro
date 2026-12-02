@@ -8,6 +8,7 @@ import EnvironmentMatrix from '../components/diagrams/EnvironmentMatrix.astro';
 import LayerDiagram from '../components/diagrams/LayerDiagram.astro';
 import { profile } from '../data/profile';
 import { localize } from '../i18n/ui';
+import { currentMonth } from '../utils/dates';
 import { localeHref } from '../utils/i18n';
 import { engagementLabel, statusLabel, workHref, workPeriod, type WorkEntry } from '../utils/work';
 
@@ -21,7 +22,7 @@ interface Props {
 const { entry, headings, previous, next } = Astro.props;
 const { locale, t } = localize(Astro.url);
 const { data } = entry;
-const period = workPeriod(entry, profile.revision, t.dates);
+const period = workPeriod(entry, currentMonth(profile.timeZoneId), t.dates);
 const sections = headings.filter((heading) => heading.depth === 2);
 
 // The facts a visitor needs first sit in the header, which also keeps them above the narrative on

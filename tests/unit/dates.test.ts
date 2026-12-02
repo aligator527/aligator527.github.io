@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { en } from '../../src/i18n/ui/en';
+import { profile } from '../../src/data/profile';
 import {
+  currentMonth,
   durationMonths,
   formatDuration,
   formatMonth,
@@ -28,6 +30,40 @@ describe('date formatting', () => {
   it('rejects malformed input instead of guessing', () => {
     expect(() => formatMonth('2026-13')).toThrow();
     expect(() => formatMonth('2026/09')).toThrow();
+  });
+});
+
+describe('the clock an open period is measured against', () => {
+  it('reads the month in the given zone', () => {
+    expect(currentMonth('Asia/Tokyo', new Date('2026-12-03T04:00:00Z'))).toBe('2026-12');
+  });
+
+  it('zero-pads, so the result parses as a year-month', () => {
+    const month = currentMonth('Asia/Tokyo', new Date('2026-09-15T00:00:00Z'));
+    expect(month).toBe('2026-09');
+    expect(formatMonth(month)).toBe('2026/09');
+  });
+
+  /*
+   * The decision this module documents, as a test: builds run in UTC on GitHub Actions, and for the
+   * last nine hours of every month UTC and Tokyo disagree about which month it is. The career being
+   * measured is in Tokyo, so Tokyo wins — and a duration never reads a month behind there.
+   */
+  it('follows Tokyo, not the build host, across a month boundary', () => {
+    const lastEveningInUtc = new Date('2026-11-30T15:30:00Z');
+    expect(currentMonth('UTC', lastEveningInUtc)).toBe('2026-11');
+    expect(currentMonth('Asia/Tokyo', lastEveningInUtc)).toBe('2026-12');
+  });
+
+  it('measures the published role against a zone the profile declares', () => {
+    expect(() => currentMonth(profile.timeZoneId)).not.toThrow();
+    /*
+     * The regression this replaced: the role that began in 2026/09 read `2 mos` in December,
+     * because the revision marker stood in for today. September, October, November and December,
+     * counted inclusively as every other duration on the site is.
+     */
+    const december = currentMonth('Asia/Tokyo', new Date('2026-12-03T04:00:00Z'));
+    expect(formatDuration('2026-09', december, words)).toBe('4 mos');
   });
 });
 

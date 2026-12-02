@@ -144,7 +144,7 @@ const yearOffset = (ticks.find((tick) => tick.column > 1)?.column ?? 1) - 1;
       color: var(--text-secondary);
     }
 
-    /* The current engagement is one month wide, so the bar alone is a 5px nub; the marker names it. */
+    /* The newest engagement is the narrowest bar: a nub in its first month, so the marker names it. */
     .now {
       position: absolute;
       inset-block-start: calc(100% + 0.35rem);

@@ -9,7 +9,7 @@ import CapabilityMatrix from '../../components/work/CapabilityMatrix.astro';
 import ActionLink from '../../components/core/ActionLink.astro';
 import { localizedProfile } from '../../data/profile';
 import { localize } from '../../i18n/ui';
-import { formatMonth } from '../../utils/dates';
+import { currentMonth, formatMonth } from '../../utils/dates';
 import { localeHref, localePaths } from '../../utils/i18n';
 import { getPrinciples } from '../../utils/experience';
 import { getWork, workHref } from '../../utils/work';
@@ -32,6 +32,7 @@ const work = await getWork(locale);
 const featured = work.filter((entry) => entry.data.featured);
 const current = work.find((entry) => entry.data.status === 'active');
 const principles = await getPrinciples(locale);
+const now = currentMonth(profile.timeZoneId);
 
 // Section numbers follow what actually renders, so hiding an unapproved section leaves no gap.
 let sectionIndex = 0;
@@ -138,7 +139,7 @@ const nextIndex = () => ++sectionIndex;
     />
     <div class="work-list">
       {featured.map((entry) => (
-        <WorkEntry entry={entry} now={profile.revision} />
+        <WorkEntry entry={entry} now={now} />
       ))}
     </div>
     <p class="section-action">

@@ -16,6 +16,35 @@ export function formatMonth(value: string): string {
 }
 
 /**
+ * The month a build runs in, read in a named time zone, e.g. `2026-12`.
+ *
+ * An open-ended period has no end month in the content, so something has to stand in for one.
+ * `profile.revision` used to, and that conflated two different claims: when the content was last
+ * reviewed, and what month it is now. The first stops moving as soon as the content settles, and
+ * the second went stale with it — a role begun in 2026/09 still read `2 mos` in December. The
+ * revision marker is now only a revision marker, and this is the clock.
+ *
+ * The zone is a parameter rather than the host's local time because the career being measured
+ * happened in Tokyo while the build runs in UTC on GitHub Actions. For about nine hours at the end
+ * of every month those two disagree about which month it is, and the subject's own calendar is the
+ * one that should decide. `clock` is injectable so the rule stays testable.
+ */
+export function currentMonth(timeZone: string, clock: Date = new Date()): YearMonth {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+  }).formatToParts(clock);
+  const year = parts.find((part) => part.type === 'year')?.value;
+  const month = parts.find((part) => part.type === 'month')?.value;
+  if (!year || !month) {
+    throw new Error(`Could not read a year and month in time zone "${timeZone}"`);
+  }
+  // Zero-padded, because `parseYearMonth` and every rendered date downstream require it.
+  return `${year}-${month}` as YearMonth;
+}
+
+/**
  * Words a range or a duration is rendered with. They come from the dictionary (`t.dates`) rather
  * than from this module, because they are the only locale-dependent part of a date on this site:
  * `2026/09` is written the same way in all three locales, while `Present` is not.
