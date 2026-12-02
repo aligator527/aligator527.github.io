@@ -22,7 +22,9 @@ export const profile = {
   /*
    * When this document was last revised — a content claim, and nothing else. It is not the clock:
    * durations and the chronology graph read `currentMonth(profile.timeZoneId)`, because a revision
-   * marker stops moving the moment the content settles. Bump it when the published content changes.
+   * marker stops moving the moment the content settles. Bump it when the published content changes,
+   * and rerun `node scripts/make-og.mjs`: the social preview image prints this and is committed, so
+   * it is the one copy that does not update itself.
    */
   revision: '2026-12',
   email: 'ivan.d@wanya.group',

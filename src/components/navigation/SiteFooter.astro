@@ -1,11 +1,17 @@
 ---
 import { localizedProfile } from '../../data/profile';
 import { localize } from '../../i18n/ui';
-import { formatMonth } from '../../utils/dates';
+import { currentMonth, formatMonth, parseYearMonth } from '../../utils/dates';
 import { localeHref } from '../../utils/i18n';
 
 const { locale, t } = localize(Astro.url);
 const profile = localizedProfile(t);
+/*
+ * The copyright year is the year the site was built, not a literal: a hard-coded 2026 is correct
+ * until the first of January and silently wrong after it. The revision marker beside it is the
+ * opposite — a content claim that must not move on its own. Same page, two different kinds of date.
+ */
+const year = parseYearMonth(currentMonth(profile.timeZoneId)).year;
 ---
 
 <footer class="site-footer" aria-labelledby="contact-heading">
@@ -58,7 +64,7 @@ const profile = localizedProfile(t);
       </div>
     </dl>
     <p class="colophon meta">
-      <span>{t.footerCopyright(2026, profile.name)}</span>
+      <span>{t.footerCopyright(year, profile.name)}</span>
       <span>{t.revision(formatMonth(profile.revision))}</span>
       <span>{t.footerColophon}</span>
       <!-- The colophon already states what the site does to the reader; the link is where it says so in full. -->

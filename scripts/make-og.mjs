@@ -5,10 +5,22 @@
  * The PNG is committed; the build does not depend on Playwright.
  */
 import { chromium } from '@playwright/test';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const out = fileURLToPath(new URL('../public/og.png', import.meta.url));
+
+/*
+ * The revision marker is read from the profile, not written here. This image is committed and
+ * cached by every platform that has ever scraped a link to the site, so a literal keeps claiming
+ * whatever the revision was on the day the script last ran: `Rev. 2026/09` outlived two of them.
+ * Reading it means the number can only be stale, never wrong about where it came from — rerun this
+ * script whenever `profile.revision` moves.
+ */
+const profileSource = await readFile(new URL('../src/data/profile.ts', import.meta.url), 'utf8');
+const revisionMatch = /^\s*revision: '(\d{4})-(\d{2})',$/m.exec(profileSource);
+if (!revisionMatch) throw new Error('Could not read `revision` from src/data/profile.ts');
+const revision = `${revisionMatch[1]}/${revisionMatch[2]}`;
 
 const html = `<!doctype html>
 <html><head><meta charset="utf-8"><style>
@@ -29,7 +41,7 @@ const html = `<!doctype html>
     border-top: 1px solid #c8c4b8; padding-top: 16px; }
   .foot span:first-child { color: #b3321a; }
 </style></head><body>
-  <p class="meta"><span>Sheet 00 / Identity</span><span>Rev. 2026/09</span></p>
+  <p class="meta"><span>Sheet 00 / Identity</span><span>Rev. ${revision}</span></p>
   <div>
     <h1>Ivan<br>Dolgov</h1>
     <p class="role">Tech Lead / Full-Stack Engineer</p>
