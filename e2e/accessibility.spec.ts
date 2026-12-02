@@ -5,7 +5,7 @@ const ROUTES = [
   '/',
   '/work/',
   '/services/',
-  '/work/next-generation-wms/',
+  '/work/warehouse-management-system/',
   '/experience/',
   '/about/',
   '/resume/',

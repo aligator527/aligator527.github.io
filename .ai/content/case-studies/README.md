@@ -4,7 +4,7 @@ Store one private-safe working file per intended case study in this directory.
 
 Recommended names:
 
-- `next-generation-wms.md`
+- `warehouse-management-system.md`
 - `ai-chat-platform.md`
 - `packaging-saas.md`
 - `multilingual-web-platforms.md`

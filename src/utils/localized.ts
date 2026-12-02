@@ -13,8 +13,8 @@ import { DEFAULT_LOCALE, INDEXABLE_LOCALES, LOCALES, type Locale } from './i18n'
  * ```yaml
  * startDate: '2026-09'          # a fact: one value, no locale
  * summary:                      # wording: one value per locale
- *   en: Technical direction for a next-generation warehouse management system.
- *   ru: Техническое руководство системой управления складом нового поколения.
+ *   en: Technical direction for a warehouse management system.
+ *   ru: Техническое руководство системой управления складом.
  * ```
  *
  * The default locale is required; the others are optional so that a translation can land file by

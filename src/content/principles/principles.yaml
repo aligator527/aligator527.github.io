@@ -15,9 +15,9 @@
     ru: Архитектурные решения, гайдлайны и стандарты записаны, поэтому выбор, сделанный один раз, не приходится заново отстаивать на каждом ревью.
     ja: 'アーキテクチャの決定、ガイドライン、標準は文書に残します。一度決めたことを、レビューのたびに議論し直さずに済むからです。'
   evidence:
-    en: Architecture standardization, engineering guidelines, and architecture decisions — Next-Generation WMS.
-    ru: Стандартизация архитектуры, инженерные гайдлайны и архитектурные решения — WMS нового поколения.
-    ja: 'アーキテクチャ標準化、開発ガイドライン、アーキテクチャ決定 — 次世代WMS。'
+    en: Architecture standardization, engineering guidelines, and architecture decisions — WMS.
+    ru: Стандартизация архитектуры, инженерные гайдлайны и архитектурные решения — WMS.
+    ja: 'アーキテクチャ標準化、開発ガイドライン、アーキテクチャ決定 — WMS。'
   approved: true
 - id: prove-before-committing
   order: 2
@@ -30,9 +30,9 @@
     ru: Когда технология или интеграция под вопросом, ограниченный по объёму PoC обходится дешевле, чем обнаружить ограничение уже в продакшене.
     ja: '技術や連携に不確実さがあるとき、範囲を区切ったPoC（技術検証）は、本番で制約に気づくより安く済みます。'
   evidence:
-    en: Technical PoCs — Next-Generation WMS and packaging-industry SaaS.
-    ru: Технические PoC — WMS нового поколения и SaaS для упаковочной отрасли.
-    ja: '技術PoC — 次世代WMSおよび梱包業界向けSaaS。'
+    en: Technical PoCs — packaging-industry SaaS.
+    ru: Технические PoC — SaaS для упаковочной отрасли.
+    ja: '技術PoC — 梱包業界向けSaaS。'
   approved: true
 - id: review-as-standard-setting
   order: 3

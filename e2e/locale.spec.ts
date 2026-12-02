@@ -142,7 +142,7 @@ test.describe('context annotations', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/work/next-generation-wms/');
+    await page.goto('/work/warehouse-management-system/');
     const notes = page.locator('.context [popover]');
     await expect(notes.first()).toBeVisible();
     await expect(page.locator('.context button.marker').first()).toBeHidden();
@@ -162,7 +162,7 @@ test.describe('context annotations', () => {
   });
 
   test('every annotation cites a source', async ({ page }) => {
-    await page.goto('/work/next-generation-wms/');
+    await page.goto('/work/warehouse-management-system/');
     const notes = page.locator('.context [popover]');
     const count = await notes.count();
     expect(count).toBeGreaterThan(0);

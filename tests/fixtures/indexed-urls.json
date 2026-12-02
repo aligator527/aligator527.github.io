@@ -11,7 +11,11 @@
     "Paths are site-root-relative, so the same contract holds for the base-path build",
     "(pnpm build:subpath), where every path is served under the configured base instead.",
     "Extra pages are allowed — this is a floor, not a whitelist — so adding /ru/ and /ja/ routes",
-    "needs no change here beyond listing them once they are live."
+    "needs no change here beyond listing them once they are live.",
+    "2026-12-02: one work page was renamed and its previous path removed from this list. That",
+    "is the deliberate act described above. No redirect is possible on GitHub Pages, so the old",
+    "URL 404s by decision, and its removal is to be requested in Search Console. CLAUDE.local.md",
+    "records the reason; git history holds the previous path."
   ],
   "origin": "https://aligator527.github.io",
   "pages": [
@@ -22,7 +26,7 @@
     "/work/",
     "/work/ai-chat-platform/",
     "/work/client-delivery/",
-    "/work/next-generation-wms/",
+    "/work/warehouse-management-system/",
     "/work/packaging-saas/"
   ],
   "files": [

@@ -14,33 +14,30 @@
     ru: 'Daiwa House Group'
     ja: '大和ハウスグループ'
   role:
-    en: 'Tech Lead — Next-Generation WMS'
-    ru: 'Tech Lead — Next-Generation WMS'
-    ja: 'テックリード — 次世代WMS'
+    en: 'Tech Lead — WMS'
+    ru: 'Tech Lead — WMS'
+    ja: 'テックリード — WMS'
   startDate: '2026-09'
   endDate: null
   summary:
-    en: Technical direction for a next-generation warehouse management system (WMS).
-    ru: Техническое руководство системой управления складом (WMS) нового поколения.
-    ja: '次世代の倉庫管理システム（WMS）における技術面のリード。'
+    en: Technical direction for a warehouse management system (WMS).
+    ru: Техническое руководство системой управления складом (WMS).
+    ja: '倉庫管理システム（WMS）における技術面のリード。'
   scope:
     en:
       - Technical planning and architecture across frontend, backend, cloud, security, and WMS/WCS integration.
       - Technology selection and architecture standardization.
       - Engineering guidelines and architecture decisions.
-      - Technical proofs of concept.
     ru:
       - 'Техническое планирование и архитектура: фронтенд, бэкенд, облако, безопасность и интеграция WMS/WCS.'
       - Выбор технологий и стандартизация архитектуры.
       - Инженерные гайдлайны и архитектурные решения.
-      - Технические PoC.
     ja:
       - 'フロントエンド、バックエンド、クラウド、セキュリティ、WMS／WCS連携にまたがる技術計画とアーキテクチャ。'
       - '技術選定とアーキテクチャ標準化。'
       - '開発ガイドラインとアーキテクチャ決定の策定。'
-      - 'PoC（技術検証）。'
   technologies: []
-  work: next-generation-wms
+  work: warehouse-management-system
 - id: ikigai
   organization:
     en: 'Ikigai Co., Ltd.'

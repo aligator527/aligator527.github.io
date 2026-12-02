@@ -28,7 +28,7 @@ import { withBase } from '../../src/utils/url';
 const ROUTES = [
   '/',
   '/work/',
-  '/work/next-generation-wms/',
+  '/work/warehouse-management-system/',
   '/work/ai-chat-platform/',
   '/work/packaging-saas/',
   '/work/client-delivery/',

@@ -27,9 +27,17 @@ Last reviewed: 2026-10-08. Primary sources: Ivan Dolgov's current English CV and
 ## Current role
 
 - Frameworx, Daiwa House Group. (Spelling confirmed by Ivan on 2026-09-18; the CV's "Frameworks / FRAMEWORX" is superseded.)
-- Tech Lead — Next-Generation WMS.
+- Tech Lead — WMS.
 - Started September 2026.
-- Publicly approved scope from CV: technical planning and architecture across frontend, backend, cloud, security, and WMS/WCS integration; technology selection; architecture standardization; engineering guidelines; architecture decisions; technical PoCs.
+- Publicly approved scope from CV: technical planning and architecture across frontend, backend, cloud, security, and WMS/WCS integration; technology selection; architecture standardization; engineering guidelines; architecture decisions.
+- **Restriction, confirmed by Ivan on 2026-12-02:** the title and the scope published above are
+  deliberately narrower than the current CV's. Part of what the CV says about this role is
+  employer-confidential (社外秘) and must not appear on the site, anywhere in this repository, or
+  in any outbound document — a platform profile, a pitch, a conference abstract, an email.
+  `CLAUDE.local.md` names what is held back. Do not restore this section from the CV without
+  reading that file first.
+- The downloadable CV PDF has **not** been verified against this restriction. It is published as
+  supplied under the exception recorded above, which now needs re-checking.
 
 Do not publish unreleased product screenshots, internal roadmaps, confidential diagrams, security details, customer names, or private delivery dates without explicit approval.
 

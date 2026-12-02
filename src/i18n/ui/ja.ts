@@ -100,7 +100,7 @@ export const ja: Dictionary = {
 
   // Work index
   workDescription:
-    '担当プロジェクト：次世代WMSのアーキテクチャ、AIチャットゲームの0→1開発、梱包業界向けSaaS、5業種のクライアント案件。',
+    '担当プロジェクト：WMSのアーキテクチャ、AIチャットゲームの0→1開発、梱包業界向けSaaS、5業種のクライアント案件。',
   workSheet: 'SHEET 01 / 実績',
   workTitle: '実績',
   workLead:
